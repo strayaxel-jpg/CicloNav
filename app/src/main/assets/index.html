@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>CicloNav</title>
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="map"></div>
+
+<!-- Barra di ricerca -->
+<div id="topbar">
+  <div class="search">
+    <input id="q" type="search" placeholder="Cerca destinazione…" autocomplete="off">
+    <button id="qbtn" class="icon" aria-label="Cerca">🔍</button>
+  </div>
+  <div id="results" class="hidden"></div>
+</div>
+
+<!-- Pannello istruzioni durante la navigazione -->
+<div id="navpanel" class="hidden">
+  <div class="arrow" id="navArrow">↑</div>
+  <div class="navtext">
+    <div id="navDist" class="big">–</div>
+    <div id="navInstr">–</div>
+  </div>
+</div>
+
+<!-- Pulsanti flottanti -->
+<div id="fabs">
+  <button id="btnLayers" class="fab" aria-label="Mappe">🗺️</button>
+  <button id="btnLocate" class="fab" aria-label="La mia posizione">◎</button>
+</div>
+
+<!-- Pannello percorso -->
+<div id="sheet" class="hidden">
+  <div class="row between">
+    <div>
+      <div id="routeTitle" class="title">Percorso</div>
+      <div id="routeStats" class="muted">–</div>
+    </div>
+    <button id="btnClear" class="icon" aria-label="Annulla">✕</button>
+  </div>
+  <div class="profiles" id="profiles"></div>
+  <div class="row gap">
+    <button id="btnStart" class="primary">▶ Avvia navigazione</button>
+  </div>
+  <div id="navStats" class="muted hidden"></div>
+</div>
+
+<!-- Pannello mappe e impostazioni -->
+<div id="layers" class="modal hidden">
+  <div class="card">
+    <div class="row between"><div class="title">Mappe</div><button class="icon" data-close>✕</button></div>
+    <div id="baseList"></div>
+    <div class="title small">Sovrapposizioni</div>
+    <label class="check"><input type="checkbox" id="ovCycle"> Itinerari ciclabili (Waymarked Trails)</label>
+    <label class="check"><input type="checkbox" id="ovMtb"> Sentieri MTB (Waymarked Trails)</label>
+    <div class="title small">Chiave OpenCycleMap (Thunderforest)</div>
+    <input id="tfKey" type="text" placeholder="Incolla la tua API key gratuita" autocomplete="off">
+    <p class="muted tiny">OpenCycleMap richiede una chiave gratuita (piano "Hobby Project" su thunderforest.com). Senza chiave usa CyclOSM, che mostra comunque tutte le ciclabili.</p>
+    <div class="title small">Voce</div>
+    <label class="check"><input type="checkbox" id="optVoice" checked> Istruzioni vocali</label>
+    <div class="title small">Legenda</div>
+    <div id="legend"></div>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<script src="lib/leaflet.js"></script>
+<script src="nav.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
